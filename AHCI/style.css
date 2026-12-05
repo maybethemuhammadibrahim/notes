@@ -1,0 +1,116 @@
+/* Shared stylesheet for all AHCI notes (light + dark). */
+:root{
+  --bg:#fdfdfb; --fg:#222; --muted:#666; --border:#c8c8c0; --border-strong:#555;
+  --surface:#f3f3ef; --surface-2:#eaeae4; --link:#1a4f8f; --heading:#111; --accent:#1a3d6d;
+  --code-bg:#ecece6;
+  --blue-bg:#eef3fb; --blue-bd:#1a3d6d;
+  --green-bg:#eff7ec; --green-bd:#3c7a2f;
+  --amber-bg:#fff6dd; --amber-bd:#b98a00;
+  --red-bg:#fdf0f0; --red-bd:#b00020;
+  --q-bg:#eef0fa; --q-bd:#5560a8;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --bg:#16181c; --fg:#e2e4e8; --muted:#9aa0aa; --border:#3a3f47; --border-strong:#7a818c;
+  --surface:#1e2127; --surface-2:#292d35; --link:#8ab4f8; --heading:#f4f5f7; --accent:#9ecbff;
+  --code-bg:#2b2f37;
+  --blue-bg:#1a2433; --blue-bd:#5b93d8;
+  --green-bg:#1b2a1d; --green-bd:#6fa06f;
+  --amber-bg:#2b2819; --amber-bd:#c9a73a;
+  --red-bg:#2e1c1f; --red-bd:#e0566b;
+  --q-bg:#1f2339; --q-bd:#6f78c4;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#16181c; --fg:#e2e4e8; --muted:#9aa0aa; --border:#3a3f47; --border-strong:#7a818c;
+    --surface:#1e2127; --surface-2:#292d35; --link:#8ab4f8; --heading:#f4f5f7; --accent:#9ecbff;
+    --code-bg:#2b2f37;
+    --blue-bg:#1a2433; --blue-bd:#5b93d8;
+    --green-bg:#1b2a1d; --green-bd:#6fa06f;
+    --amber-bg:#2b2819; --amber-bd:#c9a73a;
+    --red-bg:#2e1c1f; --red-bd:#e0566b;
+    --q-bg:#1f2339; --q-bd:#6f78c4;
+    color-scheme: dark;
+  }
+}
+
+*{box-sizing:border-box}
+body{
+  font-family:Georgia,"Times New Roman",serif; font-size:17px; line-height:1.7;
+  color:var(--fg); background:var(--bg);
+  max-width:900px; margin:0 auto; padding:0 20px 80px;
+}
+a{color:var(--link)}
+h1,h2,h3,h4{color:var(--heading); line-height:1.3}
+h1{font-size:1.9em; margin:.6em 0 .4em; padding-bottom:.25em; border-bottom:3px solid var(--border-strong)}
+h2{font-size:1.45em; margin-top:2.4em; padding-bottom:.25em; border-bottom:2px solid var(--border)}
+h3{font-size:1.2em; margin-top:2em; color:var(--accent)}
+h4{font-size:1.05em; margin:1.4em 0 .4em}
+p{margin:.6em 0}
+ul,ol{margin:.4em 0 .8em; padding-left:1.6em}
+li{margin:.3em 0}
+hr{border:none; border-top:1px solid var(--border); margin:2.5em 0}
+img{max-width:100%; height:auto}
+
+table{border-collapse:collapse; width:100%; margin:1em 0; font-size:.95em}
+th,td{border:1px solid var(--border); padding:7px 10px; text-align:left; vertical-align:top}
+th{background:var(--surface-2); color:var(--heading)}
+.table-wrap{overflow-x:auto}
+
+code,pre,.flow{font-family:Consolas,"Courier New",monospace}
+code{background:var(--code-bg); padding:1px 5px; border-radius:3px; font-size:.92em}
+pre,.flow{background:var(--surface); border:1px solid var(--border); padding:10px 14px; white-space:pre-wrap; overflow-x:auto; font-size:.92em; border-radius:4px}
+pre code{background:none; padding:0}
+
+/* Callouts: tinted panel with a full thin border (no side stripe) */
+.def,.definition,.key,.eg,.example,.extra,.outside,.part,.diff,.box,.note,.q{border:1px solid var(--border); border-radius:6px; padding:8px 14px; margin:.9em 0}
+.def,.definition,.key,.box.key{background:var(--blue-bg); border-color:var(--blue-bd)}
+.eg,.example{background:var(--green-bg); border-color:var(--green-bd)}
+.extra,.outside,.part,.box.outside{background:var(--amber-bg); border-color:var(--amber-bd)}
+.diff,.box.diff{background:var(--red-bg); border-color:var(--red-bd)}
+.box,.note{background:var(--surface)}
+.box.outside,.box.diff,.box.key{border-width:1px}
+p.note{font-size:.92em}
+.term{font-style:italic}
+.label,.tag{font-weight:bold; color:var(--accent)}
+.label{display:block; margin-top:1em; font-size:.82em; text-transform:uppercase; letter-spacing:.05em}
+.qtype{font-weight:normal; font-size:.85em; color:var(--muted)}
+
+/* Questions and answers */
+.q{font-weight:bold; background:var(--q-bg); border-color:var(--q-bd); margin:1.6em 0 .3em}
+.q p.qq{font-weight:bold; margin:4px 0; color:var(--heading)}
+.a,.answer{margin:0 0 .8em 1em; padding:4px 0 4px 0}
+.question{margin:1.4em 0}
+
+.toc{background:var(--surface); border:1px solid var(--border); padding:10px 20px; border-radius:4px}
+.toc ol,.toc ul{margin:.3em 0}
+.toc a,nav a{text-decoration:none}
+.toc a:hover,nav a:hover{text-decoration:underline}
+nav:not(.site-bar){border-bottom:1px solid var(--border); padding-bottom:1rem}
+.src,.source,.meta,.small,.fig{font-size:.88em; color:var(--muted)}
+.src{font-style:italic}
+.fig{margin-top:-4px}
+
+/* Diagrams drawn with light strokes: keep them on a dark panel in both themes */
+svg{display:block; max-width:100%; height:auto; background:#181a1f; border:1px solid var(--border); border-radius:4px; margin:10px 0}
+
+/* Top bar added to every notes page */
+.site-bar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  margin:0 -20px 18px; padding:10px 20px; background:var(--bg); border-bottom:1px solid var(--border);
+  font-family:system-ui,"Segoe UI",Arial,sans-serif; font-size:15px;
+}
+.site-bar a,.site-bar button{
+  font:inherit; color:var(--fg); background:var(--surface); border:1px solid var(--border);
+  padding:5px 12px; border-radius:6px; cursor:pointer; text-decoration:none; line-height:1.3;
+}
+.site-bar a:hover,.site-bar button:hover{background:var(--surface-2); border-color:var(--border-strong)}
+
+@media (max-width:600px){ body{padding:0 14px 60px; font-size:16px} .site-bar{margin:0 -14px 14px; padding:8px 14px} th,td{padding:5px 6px} }
+@media print{
+  .site-bar{display:none}
+  :root,:root[data-theme="dark"]{--bg:#fff; --fg:#000; --heading:#000; --surface:#f5f5f5; --surface-2:#eee; --border:#bbb}
+  body{max-width:none; padding:0; font-size:12pt}
+  h2,h3{break-after:avoid} tr{break-inside:avoid}
+}
