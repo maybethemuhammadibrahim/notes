@@ -302,32 +302,16 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
 </header>
 
 <div class="page">
-  <nav class="toc" id="toc" aria-label="Contents">
-    <details>
-      <summary>Contents</summary>
-      <div class="toc-links" id="toc-links"></div>
-    </details>
-  </nav>
-
   <main>
     <header class="doc-head">
       <p class="eyebrow">Advanced Human-Computer Interaction &middot; Chapters 1&ndash;10</p>
       <h1>AHCI Study Notes</h1>
-      <p class="lede">Study notes for Advanced Human-Computer Interaction, based on the lecture slides and Dix, Finlay, Abowd &amp; Beale, <em>Human-Computer Interaction</em>, 3rd edition.</p>
     </header>
-
-    <details class="toc-inline">
-      <summary>Contents</summary>
-      <div class="toc-links" id="toc-links-inline"></div>
-    </details>
 
     <article id="content">
 <!-- ===================== NOTES START ===================== -->
 
-<p><a href="../index.html">&larr; Back to all subjects</a></p>
-
 <h2>Chapters</h2>
-<p>Open any chapter below. Each chapter has a contents panel, definitions, real-world examples, key terms, and practice questions you can reveal one at a time.</p>
 <div class="table-wrap"><table><thead><tr><th>Chapter</th><th>Title</th></tr></thead><tbody>
 <tr><td>1</td><td><a href="01_The_Human.html">The Human</a></td></tr>
 <tr><td>2</td><td><a href="02_The_Computer.html">The Computer</a></td></tr>
@@ -340,13 +324,6 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
 <tr><td>9</td><td><a href="09_Evaluation_Techniques.html">Evaluation Techniques</a></td></tr>
 <tr><td>10</td><td><a href="10_Universal_Design.html">Universal Design</a></td></tr>
 </tbody></table></div>
-
-<h2>How to use these notes</h2>
-<div class="callout note"><p class="callout-title">Definition</p><p>A blue box gives the definition of the topic. Read it first, then the detailed explanation under it.</p></div>
-<div class="callout tip"><p class="callout-title">Real-world example</p><p>A green box ties the idea to something you already know, such as an ATM or a phone app.</p></div>
-<div class="callout warning"><p class="callout-title">Watch out</p><p>An orange box marks a place where the slides and the book disagree, or an easy mistake.</p></div>
-<div class="callout important"><p class="callout-title">Key point</p><p>A red box holds something worth memorising for the exam.</p></div>
-<details><summary>Self-check: what do the question blocks at the end of each chapter do?</summary><p>Each question is a closed block. Try to answer it yourself, then open it to compare with the model answer.</p></details>
 
 <!-- ====================== NOTES END ====================== -->
     </article>
@@ -387,6 +364,7 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
   var tocLinks = [];
   ['toc-links', 'toc-links-inline'].forEach(function (target) {
     var box = document.getElementById(target);
+    if (!box) return;
     heads.forEach(function (h) {
       var a = document.createElement('a');
       a.href = '#' + h.id;
@@ -398,8 +376,9 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
     });
   });
   if (!heads.length) {
-    document.getElementById('toc').style.display = 'none';
-    document.querySelector('.toc-inline').style.display = 'none';
+    var tocEl = document.getElementById('toc'), tocInline = document.querySelector('.toc-inline');
+    if (tocEl) tocEl.style.display = 'none';
+    if (tocInline) tocInline.style.display = 'none';
   }
 
   /* ----- scroll progress ----- */

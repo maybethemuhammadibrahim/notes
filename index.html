@@ -301,36 +301,20 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
 </header>
 
 <div class="page">
-  <nav class="toc" id="toc" aria-label="Contents">
-    <details>
-      <summary>Contents</summary>
-      <div class="toc-links" id="toc-links"></div>
-    </details>
-  </nav>
-
   <main>
     <header class="doc-head">
       <p class="eyebrow">All subjects</p>
       <h1>Study Notes</h1>
-      <p class="lede">All my course notes in one place, one folder per subject.</p>
     </header>
-
-    <details class="toc-inline">
-      <summary>Contents</summary>
-      <div class="toc-links" id="toc-links-inline"></div>
-    </details>
 
     <article id="content">
 <!-- ===================== NOTES START ===================== -->
 
 <h2>Subjects</h2>
-<p>Pick a subject to open its notes. Each subject has its own folder with an index page listing its chapters.</p>
 <div class="table-wrap"><table><thead><tr><th>Subject</th><th>Folder</th></tr></thead><tbody>
 <tr><td><a href="AHCI/index.html">AHCI &ndash; Advanced Human-Computer Interaction</a></td><td><code>AHCI/</code></td></tr>
-<tr><td><a href="CA/index.html">CA &ndash; Computer Architecture</a></td><td><code>CA/</code></td></tr>
+<tr><td><a href="CA/index.html">CA &ndash; Computer Architecture (EE-3009)</a></td><td><code>CA/</code></td></tr>
 </tbody></table></div>
-
-<div class="callout note"><p class="callout-title">Adding a subject</p><p>Create a folder named after the subject, put an <code>index.html</code> and the chapter pages in it, then add a row to the table above.</p></div>
 
 <!-- ====================== NOTES END ====================== -->
     </article>
@@ -371,6 +355,7 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
   var tocLinks = [];
   ['toc-links', 'toc-links-inline'].forEach(function (target) {
     var box = document.getElementById(target);
+    if (!box) return;
     heads.forEach(function (h) {
       var a = document.createElement('a');
       a.href = '#' + h.id;
@@ -382,8 +367,9 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
     });
   });
   if (!heads.length) {
-    document.getElementById('toc').style.display = 'none';
-    document.querySelector('.toc-inline').style.display = 'none';
+    var tocEl = document.getElementById('toc'), tocInline = document.querySelector('.toc-inline');
+    if (tocEl) tocEl.style.display = 'none';
+    if (tocInline) tocInline.style.display = 'none';
   }
 
   /* ----- scroll progress ----- */

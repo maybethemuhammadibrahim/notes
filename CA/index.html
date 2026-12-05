@@ -9,7 +9,30 @@ no build step. Fill in the notes by editing ONLY these places:
   1. <title>                      the browser tab title
   2. <p class="eyebrow">          subject / course / date line
   3. <h1>                         the notes title
-  4. <p class="lede">Study notes for Computer Architecture, based on the lectures and Hennessy &amp; Patterson, <em>Computer Architecture: A Quantitative Approach</em>, 6th edition.</p><p>Text</p></div>
+  4. <p class="lede">             one or two sentence overview (optional, may delete)
+  5. Everything between the markers
+        NOTES START  ...  NOTES END
+     inside <article id="content">. Delete the sample content there.
+
+Do NOT edit <style> or <script>. Do NOT add inline styles, external
+fonts, images from URLs, CDN scripts or any other network resource.
+The file must stay one offline .html file.
+
+STRUCTURE RULES
+  - <h2> = main section, <h3> = subsection. Never skip a level, and never
+    use <h1> inside the notes body. The table of contents on the left
+    is built automatically from the h2/h3 headings, so you do not need
+    to write ids or links.
+  - Keep paragraphs short (2 to 4 sentences). Prefer lists for steps and
+    for parallel items.
+
+BLOCKS YOU CAN USE (examples are in the sample content below)
+  <p> <ul> <ol> <blockquote> <hr> <mark> <code> <kbd> <strong> <em>
+  <pre><code> ... </code></pre>                    code block
+  <div class="table-wrap"><table> ... </table></div>    tables
+  <dl class="terms"><dt>Term</dt><dd>Meaning</dd></dl>   definitions
+  <div class="callout note|tip|warning|important">
+      <p class="callout-title">Title</p><p>Text</p></div>
   <details><summary>Question</summary><p>Answer</p></details>
   <figure><img src="data:..." alt="..."><figcaption>..</figcaption></figure>
       (embed images as data: URIs only, always with alt text)
@@ -279,35 +302,20 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
 </header>
 
 <div class="page">
-  <nav class="toc" id="toc" aria-label="Contents">
-    <details>
-      <summary>Contents</summary>
-      <div class="toc-links" id="toc-links"></div>
-    </details>
-  </nav>
-
   <main>
     <header class="doc-head">
       <p class="eyebrow">Computer Architecture (EE-3009) &middot; Hennessy &amp; Patterson, 6th ed.</p>
       <h1>CA Study Notes</h1>
-      <p class="lede">Study notes for Advanced Human-Computer Interaction, based on the lecture slides and Dix, Finlay, Abowd &amp; Beale, <em>Human-Computer Interaction</em>, 3rd edition.</p>
     </header>
-
-    <details class="toc-inline">
-      <summary>Contents</summary>
-      <div class="toc-links" id="toc-links-inline"></div>
-    </details>
 
     <article id="content">
 <!-- ===================== NOTES START ===================== -->
 
-<p><a href="../index.html">&larr; Back to all subjects</a></p>
-
 <h2>Chapters</h2>
-<p>Open any chapter below. Each page has a contents panel on the left that you can collapse.</p>
 <div class="table-wrap"><table><thead><tr><th>Chapter</th><th>Title</th></tr></thead><tbody>
-<tr><td>1</td><td><a href="CA%20Chapter%201%20-%20Study%20Notes.html">Fundamentals of Quantitative Design and Analysis &ndash; Study Notes</a></td></tr>
-<tr><td>1</td><td><a href="CA%20Chapter%201%20-%20Formulas%20and%20Numericals.html">Fundamentals of Quantitative Design and Analysis &ndash; Formulas and Numericals</a></td></tr>
+<tr><td>1</td><td><a href="CA%20Chapter%201%20-%20Formulas%20and%20Numericals.html">Formulas and Numericals</a></td></tr>
+<tr><td>1</td><td><a href="CA%20Chapter%201%20-%20Study%20Notes.html">Study Notes: Fundamentals of Quantitative Design and Analysis</a></td></tr>
+<tr><td>3</td><td><a href="CA%20Chapter%203%20-%20Study%20Notes.html">Study Notes: Instruction-Level Parallelism and Its Exploitation</a></td></tr>
 <tr><td>A</td><td><a href="Appendix%20A%20-%20Instruction%20Set%20Principles.html">Instruction Set Principles</a></td></tr>
 </tbody></table></div>
 
@@ -350,6 +358,7 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
   var tocLinks = [];
   ['toc-links', 'toc-links-inline'].forEach(function (target) {
     var box = document.getElementById(target);
+    if (!box) return;
     heads.forEach(function (h) {
       var a = document.createElement('a');
       a.href = '#' + h.id;
@@ -361,8 +370,9 @@ dl.terms dd { margin: .15rem 0 0; color: var(--muted); }
     });
   });
   if (!heads.length) {
-    document.getElementById('toc').style.display = 'none';
-    document.querySelector('.toc-inline').style.display = 'none';
+    var tocEl = document.getElementById('toc'), tocInline = document.querySelector('.toc-inline');
+    if (tocEl) tocEl.style.display = 'none';
+    if (tocInline) tocInline.style.display = 'none';
   }
 
   /* ----- scroll progress ----- */
