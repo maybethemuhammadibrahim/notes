@@ -1,8 +1,10 @@
 """Rebuild the index tables of the notes site from the folders on disk.
 
-- Root index.html lists every subject: a top-level folder that has an index.html
-  (hidden folders and templates/ are skipped). The subject's full name is the
-  first part of the eyebrow line on its index page.
+- Root index.html lists every subject: a top-level folder with .html pages in it
+  (hidden folders and templates/ are skipped). A subject folder without an
+  index.html gets one made from templates/subject-index-template.html. The
+  subject's full name is the first part of the eyebrow line on its index page;
+  edit that line to set it (the script never rewrites it).
 - Each SUBJECT/index.html lists every other .html page in that folder. The title
   comes from the page's <h1>. "Chapter N" pages are sorted by number, then
   "Appendix X" pages, then anything else by title.
@@ -68,16 +70,29 @@ def build_subject(folder):
     write_body(folder / "index.html", "<h2>Chapters</h2>\n" + table(["Chapter", "Title"], rows))
 
 
+def create_subject_index(folder):
+    """A folder of notes without an index.html gets one from the subject template."""
+    html = (ROOT / "templates" / "subject-index-template.html").read_text(encoding="utf-8")
+    html = html.replace("Full subject name &middot; Course code or term", folder.name)
+    html = html.replace("SUBJECT", folder.name)
+    (folder / "index.html").write_text(html, encoding="utf-8", newline="\n")
+    print("created", f"{folder.name}/index.html")
+
+
 def build_root():
     rows = []
     for folder in sorted(ROOT.iterdir(), key=lambda p: p.name.lower()):
-        index = folder / "index.html"
-        if not folder.is_dir() or folder.name.startswith(".") or folder.name in SKIP_DIRS or not index.exists():
+        if not folder.is_dir() or folder.name.startswith(".") or folder.name in SKIP_DIRS:
             continue
+        index = folder / "index.html"
+        if not index.exists():
+            if not any(folder.glob("*.html")):
+                continue
+            create_subject_index(folder)
         build_subject(folder)
         eyebrow = first(r'<p class="eyebrow">(.*?)</p>', index.read_text(encoding="utf-8"))
         full = eyebrow.split("&middot;")[0].strip()
-        label = f"{folder.name} &ndash; {full}" if full else folder.name
+        label = f"{folder.name} &ndash; {full}" if full and full != folder.name else folder.name
         rows.append((f'<a href="{quote(folder.name)}/index.html">{label}</a>', f"<code>{folder.name}/</code>"))
     write_body(ROOT / "index.html", "<h2>Subjects</h2>\n" + table(["Subject", "Folder"], rows))
 
