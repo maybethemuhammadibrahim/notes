@@ -10,7 +10,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
 
 concurrency:
   group: build-index
@@ -36,10 +35,7 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A -- index.html '*/index.html'
           git commit -m "Rebuild note indexes"
+          # This push starts a new Pages deploy by itself. GitHub then cancels
+          # the deploy of the original push ("higher priority waiting request"),
+          # which is expected: that one did not have the new indexes.
           git push
-          # The Pages deploy for the original push has already started without
-          # this commit, so ask Pages to build again with the new indexes.
-          curl -sS -X POST \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
